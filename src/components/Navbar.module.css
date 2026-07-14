@@ -1,0 +1,211 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+  border-bottom: 1px solid transparent;
+}
+
+.scrolled {
+  background: rgba(8, 11, 15, 0.9);
+  border-color: var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Logo */
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.logoMark {
+  width: 30px;
+  height: 30px;
+  background: var(--purple);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Desktop links */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+
+.links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-mid);
+  transition: color 0.2s;
+}
+
+.links a:hover { color: var(--white); }
+
+/* Right */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* Language toggle */
+.langToggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.langBtn {
+  padding: 4px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.langBtn.active {
+  background: var(--purple);
+  color: #fff;
+}
+
+.langBtn:hover:not(.active) {
+  color: var(--white);
+}
+
+.navCta {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* Hamburger (mobile only) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+/* Mobile menu */
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(8, 11, 15, 0.98);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(14px);
+  animation: slideDown 0.2s ease;
+}
+
+.mobileMenu a {
+  font-size: 16px;
+  color: var(--text-mid);
+  font-weight: 500;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.mobileMenu a:hover { color: var(--white); }
+
+.mobileCta {
+  width: 100%;
+  margin-top: 4px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.mobileLang {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.mobileLang button {
+  padding: 6px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border-md);
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.mobileLang button.active {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 16px 20px; }
+  .links { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ─── TABLET (768px) — já tem hamburger, refinar espaçamentos ─── */
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; }
+  .links { gap: 20px; }
+}
+
+/* ─── MOBILE (480px) ─── */
+@media (max-width: 480px) {
+  .nav { padding: 14px 16px; }
+  .logo { font-size: 19px; }
+  .logoMark { width: 26px; height: 26px; border-radius: 7px; }
+  .langToggle { display: none; } /* língua fica só no menu mobile */
+  .right { gap: 10px; }
+  /* Esconde o botão CTA no nav em mobile muito pequeno */
+  .right > a { display: none; }
+  .mobileMenu { padding: 16px; gap: 12px; }
+  .mobileMenu a { font-size: 15px; }
+}
